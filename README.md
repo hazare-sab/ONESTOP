@@ -81,7 +81,7 @@ Traditional security tools show the exact same technical warning to all three—
 
 ---
 
-## 🎯 Our Mission
+## 🎯 my Mission
 
 Staying safe online shouldn't require a degree in cybersecurity. Whether you're 15 or 75, ONESTOP gives you clarity when it matters most.
 

@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f6f5">
+    <title>ONESTOP | Your family's digital safety companion</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-left">
+        <a class="brand" href="/" aria-label="ONESTOP home">
+          <span class="brand-mark" aria-hidden="true">O</span>
+          <span class="brand-text">
+            <strong>ONESTOP</strong>
+            <small class="header-note">Your family's digital safety companion</small>
+          </span>
+        </a>
+      </div>
+      <nav id="demo-nav" class="demo-nav" aria-label="ONESTOP views" hidden>
+        <button id="nav-dashboard" class="nav-pill" type="button">Dashboard</button>
+        <button id="nav-browser-demo" class="nav-pill" type="button">Browser Demo</button>
+        <button id="nav-guardian" class="nav-pill" type="button" hidden>
+          Guardian
+          <span id="nav-guardian-badge" class="nav-alert-count" hidden>0</span>
+        </button>
+      </nav>
+      <div class="header-right">
+        <div id="sidebar-profile-box" class="sidebar-profile-box" hidden>
+          <div class="profile-summary-row">
+            <span id="profile-avatar-initial" class="profile-avatar" aria-hidden="true">A</span>
+            <div class="profile-summary-text">
+              <span id="account-identity" class="account-identity" hidden></span>
+              <small id="profile-summary-meta" class="profile-summary-meta"></small>
+              <small id="profile-summary-extra" class="profile-summary-extra" hidden></small>
+            </div>
+          </div>
+          <div class="profile-box-actions">
+            <button id="edit-profile-btn" class="secondary-button compact-btn" type="button">View / Edit profile</button>
+            <button id="sign-out" class="sign-out" type="button" hidden>Sign out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="account-main" class="onboarding" aria-labelledby="account-heading">
+      <section id="sign-in-panel">
+        <p class="eyebrow">Your account</p>
+        <h1 id="account-heading">Create your ONESTOP account</h1>
+        <p id="account-copy" class="onboarding-copy">Enter your details to choose your starting experience. We’ll verify your email with an ONESTOP sign-in code.</p>
+        <div class="demo-entry">
+          <div class="demo-entry-header">
+            <span class="demo-tag">Interactive Demo</span>
+            <p>Explore ONESTOP Browser Protection without creating an account</p>
+          </div>
+          <button id="demo-button" class="demo-button" type="button">Continue as Demo</button>
+        </div>
+        <form id="email-form">
+          <div id="signup-fields">
+            <label for="display-name">What should we call you?</label>
+            <input id="display-name" name="display-name" type="text" autocomplete="name" maxlength="80" required>
+            <fieldset>
+              <legend>Choose your age group</legend>
+              <label class="age-option">
+                <input type="radio" name="age-group" value="under18" required>
+                <span><strong>Under 18</strong><small>A parent or guardian needs to set up a child profile</small></span>
+              </label>
+              <label class="age-option">
+                <input type="radio" name="age-group" value="18-39">
+                <span><strong>18–39</strong></span>
+              </label>
+              <label class="age-option">
+                <input type="radio" name="age-group" value="40-59">
+                <span><strong>40–59</strong></span>
+              </label>
+              <label class="age-option">
+                <input type="radio" name="age-group" value="60+">
+                <span><strong>60+</strong></span>
+              </label>
+            </fieldset>
+          </div>
+          <label for="email-input">Email address</label>
+          <input id="email-input" name="email" type="email" autocomplete="email" maxlength="254" required>
+          <p id="account-age-notice" class="form-status" role="status" aria-live="polite" hidden></p>
+          <button id="send-code-button" type="submit">Create account and send code</button>
+          <button id="account-mode-toggle" class="secondary-button" type="button">Already have an account? Sign in</button>
+        </form>
+        <form id="otp-form" hidden>
+          <p id="otp-instructions" class="onboarding-copy"></p>
+          <label for="otp-input">ONESTOP sign-in code</label>
+          <input id="otp-input" name="token" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required>
+          <button id="verify-code-button" type="submit">Verify code</button>
+          <button id="change-email-button" class="secondary-button" type="button">Use a different email</button>
+        </form>
+        <p class="privacy-note">Only enter a code you just requested from ONESTOP. Never enter a bank or message code here.</p>
+        <p id="auth-status" class="form-status" role="status" aria-live="polite" hidden></p>
+      </section>
+
+      <section id="profile-setup" aria-labelledby="profile-heading" hidden>
+        <p class="eyebrow">Set up your profile</p>
+        <h1 id="profile-heading">A few details</h1>
+        <p id="profile-email" class="onboarding-copy"></p>
+        <form id="profile-form">
+          <label for="profile-display-name">What should we call you?</label>
+          <input id="profile-display-name" name="display-name" type="text" autocomplete="name" maxlength="80" required>
+          <fieldset>
+            <legend>Choose your age group</legend>
+            <label class="age-option">
+              <input type="radio" name="age-group" value="under18" required>
+              <span><strong>Under 18</strong><small>A parent or guardian needs to set up a child profile</small></span>
+            </label>
+            <label class="age-option">
+              <input type="radio" name="age-group" value="18-39">
+              <span><strong>18–39</strong></span>
+            </label>
+            <label class="age-option">
+              <input type="radio" name="age-group" value="40-59">
+              <span><strong>40–59</strong></span>
+            </label>
+            <label class="age-option">
+              <input type="radio" name="age-group" value="60+">
+              <span><strong>60+</strong></span>
+            </label>
+          </fieldset>
+          <p id="profile-age-notice" class="form-status" role="status" aria-live="polite" hidden></p>
+          <p id="profile-mode-preview" class="mode-preview">Your age group chooses your starting mode.</p>
+          <button id="create-profile-button" type="submit">Create my profile</button>
+        </form>
+        <p id="profile-status" class="form-status" role="status" aria-live="polite" hidden></p>
+      </section>
+
+      <section id="demo-setup-panel" aria-labelledby="demo-setup-heading" hidden>
+        <p class="eyebrow">Interactive Demo · Step 1 of 1</p>
+        <h1 id="demo-setup-heading">Personalize your demo</h1>
+        <p class="onboarding-copy">Choose an age group and protection experience to see how ONESTOP adapts warnings and family alerts. Nothing is saved outside this browser tab.</p>
+        <form id="demo-setup-form">
+          <label for="demo-display-name">Your name (demo)</label>
+          <input id="demo-display-name" name="demo-display-name" type="text" maxlength="80" autocomplete="off" placeholder="Alex" required>
+
+          <fieldset>
+            <legend>Select age group</legend>
+            <label class="age-option">
+              <input type="radio" name="demo-age-group" value="child">
+              <span><strong>Child (Under 13)</strong></span>
+            </label>
+            <label class="age-option">
+              <input type="radio" name="demo-age-group" value="teen">
+              <span><strong>Teen (13–17)</strong><small>Detailed warning indicators &amp; guardian alert</small></span>
+            </label>
+            <label class="age-option">
+              <input type="radio" name="demo-age-group" value="18-39" checked>
+              <span><strong>18–39</strong><small>Recommends Advanced Protection with risk telemetry</small></span>
+            </label>
+            <label class="age-option">
+              <input type="radio" name="demo-age-group" value="40-59">
+              <span><strong>40–59</strong><small>Recommends Advanced Protection with technical indicators</small></span>
+            </label>
+            <label class="age-option">
+              <input type="radio" name="demo-age-group" value="60+">
+              <span><strong>60+ (Elders)</strong></span>
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Protection experience</legend>
+            <div class="experience-grid">
+              <label class="experience-option">
+                <input type="radio" name="demo-experience-mode" value="simple">
+                <span>
+                  <strong>Simple Protection</strong>
+                  <small>Large readable layout, calm plain-English warnings, and direct STOP steps.</small>
+                </span>
+              </label>
+              <label class="experience-option">
+                <input type="radio" name="demo-experience-mode" value="advanced" checked>
+                <span>
+                  <strong>Advanced Protection</strong>
+                  <small>Risk score breakdown, domain &amp; protocol telemetry, and override controls.</small>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="guardian-optin-box">
+            <label class="checkbox-row">
+              <input id="demo-link-guardian" type="checkbox" checked>
+              <span>
+                <strong>Link a family guardian (simulated)</strong>
+                <small id="demo-guardian-hint">Send simulated HIGH-risk alerts to a linked guardian dashboard.</small>
+              </span>
+            </label>
+            <div id="demo-guardian-fields" class="guardian-subfields">
+              <label for="demo-guardian-setup-name">Guardian name</label>
+              <input id="demo-guardian-setup-name" type="text" maxlength="80" autocomplete="off" placeholder="Jordan (Guardian)" value="Jordan (Guardian)">
+              <label class="checkbox-row compact">
+                <input id="demo-high-risk-alerts" type="checkbox" checked>
+                <span><strong>Enable HIGH-risk alerts</strong> <small>Auto-notify guardian when STOP triggers</small></span>
+              </label>
+            </div>
+          </div>
+
+          <button id="demo-start-button" type="submit">Open ONESTOP Dashboard</button>
+          <button id="demo-setup-back" class="secondary-button" type="button">Back to sign in</button>
+        </form>
+        <p id="demo-setup-status" class="form-status" role="status" aria-live="polite" hidden></p>
+      </section>
+
+      <section id="demo-guardian-setup" aria-labelledby="demo-guardian-heading" hidden>
+        <p class="eyebrow">Protected user · Demo</p>
+        <h1 id="demo-guardian-heading">Guardian setup</h1>
+        <p id="demo-protected-user" class="onboarding-copy"></p>
+        <p class="onboarding-copy">A parent or guardian manages a child's protection. This simulated setup configures demo guardian alerts in your browser.</p>
+        <form id="demo-guardian-form">
+          <label for="demo-guardian-name">Parent or guardian's name</label>
+          <input id="demo-guardian-name" name="guardian-name" type="text" maxlength="80" autocomplete="off" required>
+          <p class="helper">This name stays in this browser demo; no email or contact details are needed.</p>
+          <button type="submit">Continue to guardian overview</button>
+        </form>
+        <button id="demo-back-button" class="secondary-button" type="button">Back to details</button>
+        <p id="demo-guardian-status" class="form-status" role="status" aria-live="polite" hidden></p>
+      </section>
+    </main>
+
+    <main id="demo-guardian-dashboard" class="guardian-dashboard" aria-labelledby="guardian-dashboard-heading" hidden>
+      <section class="guardian-header-band">
+        <div>
+          <p class="eyebrow">Guardian Dashboard · Simulated Family Preview</p>
+          <h1 id="guardian-dashboard-heading">Family protection overview</h1>
+          <p id="guardian-dashboard-copy" class="intro-copy-left"></p>
+        </div>
+        <div class="guardian-header-actions">
+          <button id="guardian-launch-browser-demo" type="button">Try Browser Protection</button>
+          <button id="guardian-open-user-dashboard" class="secondary-button" type="button">Open user dashboard</button>
+        </div>
+      </section>
+
+      <p class="guardian-preview-note">
+        <strong>Demo disclosure:</strong> Alerts and metrics below are simulated inside this browser session. No real accounts, SMS, or external browser tabs are monitored.
+      </p>
+
+      <div class="guardian-grid">
+        <section class="guardian-card" aria-labelledby="guardian-child-heading">
+          <div class="card-top-row">
+            <p class="eyebrow">Linked protected user</p>
+            <span class="guardian-status">Simulated Link Active</span>
+          </div>
+          <h2 id="guardian-child-heading"><span id="guardian-child-name"></span></h2>
+          <p id="guardian-child-details"></p>
+          <div class="guardian-inline-actions">
+            <button id="guardian-edit-button" class="secondary-button compact-btn" type="button">Edit demo settings</button>
+          </div>
+        </section>
+
+        <section class="guardian-card" aria-labelledby="guardian-alerts-heading">
+          <div class="card-top-row">
+            <p class="eyebrow">Alert rules</p>
+            <span id="guardian-alert-rule-badge" class="risk-badge risk-low">ENABLED</span>
+          </div>
+          <h2 id="guardian-alerts-heading">HIGH-risk safety alerts</h2>
+          <p>When enabled, triggering an automatic STOP warning in the Browser Protection Demo creates a simulated alert here.</p>
+          <label class="toggle-row">
+            <input id="guardian-alerts-toggle" type="checkbox" checked>
+            <span><strong>HIGH-risk alerts enabled</strong></span>
+          </label>
+        </section>
+      </div>
+
+      <section class="guardian-card alerts-feed-card" aria-labelledby="guardian-feed-heading">
+        <div class="card-top-row">
+          <div>
+            <p class="eyebrow">Real-time demo feed</p>
+            <h2 id="guardian-feed-heading">Simulated family alerts</h2>
+          </div>
+          <button id="guardian-clear-alerts" class="secondary-button compact-btn" type="button" hidden>Clear simulated alerts</button>
+        </div>
+        <div id="guardian-alerts-empty" class="empty-alerts-state">
+          <p><strong>No HIGH-risk alerts triggered yet.</strong></p>
+          <p>Launch the Browser Protection Demo and visit the HIGH-risk shopping site while alerts are enabled to generate an alert here.</p>
+        </div>
+        <ul id="guardian-alerts-list" class="alerts-list" hidden></ul>
+      </section>
+
+      <section class="guardian-card recent-checks" aria-labelledby="guardian-checks-heading">
+        <div class="card-top-row">
+          <div>
+            <p class="eyebrow">Sample data · Demo telemetry</p>
+            <h2 id="guardian-checks-heading">Sample protection activity</h2>
+          </div>
+          <span class="sample-pill">SAMPLE DATA</span>
+        </div>
+        <ul id="guardian-sample-activity" class="sample-activity-list"></ul>
+      </section>
+
+      <p id="guardian-dashboard-status" class="form-status" role="status" aria-live="polite" hidden></p>
+    </main>
+
+    <main id="app-main" hidden>
+      <section class="dashboard-hero">
+        <div class="hero-copy-col">
+          <div class="hero-badges">
+            <span id="mode-label" class="eyebrow-pill">Simple Protection Mode</span>
+            <span id="age-badge" class="meta-pill" hidden>Age 18–39</span>
+            <span id="demo-pill" class="sample-pill" hidden>INTERACTIVE DEMO</span>
+          </div>
+          <h1 id="intro-heading">Pause. Check. Stay safe.</h1>
+          <p id="intro-copy" class="intro-copy-left">Check a website or message for warning signs and get a clear next step.</p>
+          <div class="hero-cta-row">
+            <button id="try-browser-protection" class="primary-cta" type="button">
+              <span class="cta-shield" aria-hidden="true">🛡</span>
+              <span>Try Browser Protection</span>
+            </button>
+            <button id="guardian-preview-button" class="secondary-button" type="button" hidden>Open Guardian Dashboard</button>
+          </div>
+          <p class="privacy-note"><span aria-hidden="true">🔒</span> Real URL/message checks are not saved. Browser protection simulation runs locally in this demo.</p>
+        </div>
+
+        <aside class="hero-status-card" aria-label="Digital security snapshot">
+          <div class="card-top-row">
+            <span class="eyebrow">Security snapshot</span>
+            <span class="sample-pill">SAMPLE DATA</span>
+          </div>
+          <div class="metric-grid">
+            <div class="metric-box">
+              <span class="metric-label">Protection mode</span>
+              <strong id="snapshot-mode">Advanced</strong>
+              <div class="mode-switch-group" role="group" aria-label="Switch protection experience">
+                <button id="switch-mode-simple" class="mode-switch-btn" type="button">Simple</button>
+                <button id="switch-mode-advanced" class="mode-switch-btn" type="button">Advanced</button>
+              </div>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">Sample checks (30d)</span>
+              <strong id="snapshot-checks-count">14</strong>
+              <small>Includes 2 sample high-risk blocks</small>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">Guardian link</span>
+              <strong id="snapshot-guardian-status">Not linked</strong>
+              <small id="snapshot-guardian-sub">Link a demo guardian for HIGH-risk alerts</small>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">Simulated alerts</span>
+              <strong id="snapshot-alerts-count">0</strong>
+              <small id="snapshot-alerts-sub">Triggered in this session</small>
+            </div>
+          </div>
+          <div id="dashboard-guardian-controls" class="dashboard-guardian-controls" hidden>
+            <label class="checkbox-row compact">
+              <input id="dashboard-guardian-toggle" type="checkbox">
+              <span>Link demo guardian (<span id="dashboard-guardian-name-label">Jordan</span>) &amp; HIGH-risk alerts</span>
+            </label>
+          </div>
+        </aside>
+      </section>
+
+      <p id="preference-notice" class="preference-notice" role="status" hidden></p>
+      <p id="demo-notice" class="preference-notice" role="status" hidden></p>
+
+      <section class="activity-panel" aria-labelledby="activity-heading">
+        <div class="card-top-row">
+          <div>
+            <p class="eyebrow">Digital security dashboard · Sample &amp; simulated log</p>
+            <h2 id="activity-heading">Recent protection events</h2>
+          </div>
+          <span class="sample-pill">CLEARLY LABELLED SAMPLE DATA</span>
+        </div>
+        <ul id="dashboard-activity-list" class="sample-activity-list"></ul>
+      </section>
+
+      <div class="checker-grid">
+        <section class="checker-card" aria-labelledby="website-heading">
+          <div class="card-icon" aria-hidden="true">↗</div>
+          <h2 id="website-heading">Check a website</h2>
+          <p>Paste a website address. We’ll look for common warning signs and, if configured, check a real website-reputation service.</p>
+          <form id="url-form">
+            <label for="url-input">Website address</label>
+            <input id="url-input" name="url" type="text" inputmode="url" autocomplete="url" placeholder="example.com" maxlength="2048" required>
+            <button type="submit">Check this website</button>
+          </form>
+          <p class="helper">Tip: Never enter your password or one-time code to “check” a website.</p>
+          <div id="url-result" class="result" aria-live="polite" aria-atomic="true" hidden></div>
+        </section>
+
+        <section class="checker-card" aria-labelledby="message-heading">
+          <div class="card-icon message-icon" aria-hidden="true">✉</div>
+          <h2 id="message-heading">Check a message</h2>
+          <p>Paste a suspicious text or email. We’ll point out common pressure tactics and risky requests.</p>
+          <form id="message-form">
+            <label for="message-input">Message text</label>
+            <textarea id="message-input" name="message" rows="5" maxlength="5000" placeholder="Paste the message here. Remove personal details first." required></textarea>
+            <button type="submit">Check this message</button>
+          </form>
+          <p class="helper">Please remove names, phone numbers, and other private details first.</p>
+          <div id="message-result" class="result" aria-live="polite" aria-atomic="true" hidden></div>
+        </section>
+      </div>
+
+      <section class="safety-strip" aria-label="Important safety advice">
+        <span class="safety-icon" aria-hidden="true">!</span>
+        <p><strong>Remember:</strong> ONESTOP looks for warning signs, but it cannot guarantee a website or message is safe. Never share passwords, one-time codes, or banking details with someone who contacts you.</p>
+      </section>
+    </main>
+
+    <main id="browser-demo-main" class="browser-demo-main" aria-labelledby="browser-demo-title" hidden>
+      <div class="browser-demo-topbar">
+        <div class="browser-demo-title-group">
+          <button id="browser-back-dashboard" class="secondary-button compact-btn" type="button">← Back to Dashboard</button>
+          <div>
+            <p class="eyebrow">ONESTOP Browser Protection Demo</p>
+            <h1 id="browser-demo-title" class="demo-h1">Simulated Shopping Protection</h1>
+          </div>
+        </div>
+        <div class="demo-disclosure-pill">
+          Simulated browser environment · Does not monitor external tabs
+        </div>
+      </div>
+
+      <div class="scenario-toolbar" role="region" aria-label="Demo risk scenarios">
+        <span class="scenario-label">Test scenario:</span>
+        <div class="scenario-buttons">
+          <button id="scenario-btn-high" class="scenario-btn active" type="button" data-scenario="high">
+            <span class="risk-badge risk-high">HIGH</span>
+            <span>Fake Flash-Sale Store</span>
+          </button>
+          <button id="scenario-btn-medium" class="scenario-btn" type="button" data-scenario="medium">
+            <span class="risk-badge risk-medium">MEDIUM</span>
+            <span>Unverified Outlet</span>
+          </button>
+          <button id="scenario-btn-low" class="scenario-btn" type="button" data-scenario="low">
+            <span class="risk-badge risk-low">LOW</span>
+            <span>Established Store</span>
+          </button>
+        </div>
+        <div class="demo-mode-inline">
+          <span class="scenario-label">Warning UI:</span>
+          <button id="browser-mode-simple" class="mode-switch-btn" type="button">Simple</button>
+          <button id="browser-mode-advanced" class="mode-switch-btn" type="button">Advanced</button>
+        </div>
+      </div>
+
+      <section class="simulated-browser" aria-label="Simulated web browser">
+        <div class="browser-chrome">
+          <div class="browser-dots" aria-hidden="true">
+            <span class="dot red"></span>
+            <span class="dot amber"></span>
+            <span class="dot green"></span>
+          </div>
+          <div class="browser-nav-icons" aria-hidden="true">
+            <span>←</span>
+            <span>→</span>
+            <span>↻</span>
+          </div>
+          <div class="browser-address-bar">
+            <span id="browser-protocol-badge" class="protocol-badge insecure">Not Secure</span>
+            <span id="browser-url-text" class="browser-url-text">http://veloce-luxury-deals-outlet.shop/flash-sale</span>
+          </div>
+          <button id="browser-shield-pill" class="onestop-shield-pill risk-high" type="button">
+            STOP · HIGH RISK
+          </button>
+        </div>
+
+        <div id="guardian-alert-toast" class="guardian-alert-toast" role="status" aria-live="polite" hidden>
+          <div>
+            <strong>Guardian Alert Triggered (Simulated):</strong>
+            <span id="guardian-alert-toast-text"></span>
+          </div>
+          <button id="toast-open-guardian" class="secondary-button compact-btn" type="button">View in Guardian Dashboard</button>
+        </div>
+
+        <div id="browser-warning-banner" class="browser-warning-banner" hidden>
+          <div class="banner-content">
+            <span id="banner-risk-badge" class="risk-badge risk-medium">MEDIUM RISK</span>
+            <div>
+              <strong id="banner-title">Pause &amp; verify before buying</strong>
+              <p id="banner-summary"></p>
+            </div>
+          </div>
+          <div class="banner-actions">
+            <button id="banner-inspect-btn" class="secondary-button compact-btn" type="button">Why is this suspicious?</button>
+            <button id="banner-safe-btn" class="compact-btn" type="button">Return to safety</button>
+          </div>
+        </div>
+
+        <div id="browser-indicators-drawer" class="browser-indicators-drawer" hidden>
+          <div class="drawer-header">
+            <div>
+              <p class="eyebrow">ONESTOP Inspection · Simulated Check</p>
+              <h2 id="drawer-heading">Suspicious indicators detected</h2>
+            </div>
+            <button id="drawer-close-btn" class="secondary-button compact-btn" type="button">Close details</button>
+          </div>
+          <div id="drawer-telemetry" class="telemetry-row" hidden></div>
+          <ul id="drawer-indicators-list" class="indicators-detail-list"></ul>
+          <p id="drawer-advice" class="result-advice"></p>
+        </div>
+
+        <div class="browser-viewport">
+          <div id="browser-stop-overlay" class="browser-stop-overlay" role="dialog" aria-modal="false" aria-labelledby="stop-overlay-heading" hidden>
+            <div class="stop-card">
+              <div class="stop-card-header">
+                <div class="stop-shield-icon" aria-hidden="true">STOP</div>
+                <div>
+                  <span id="stop-mode-tag" class="stop-mode-tag">Simple Protection</span>
+                  <h2 id="stop-overlay-heading">STOP — This shopping website looks unsafe</h2>
+                </div>
+              </div>
+
+              <p id="stop-overlay-lead" class="stop-lead"></p>
+
+              <div id="stop-kids-cartoon" class="stop-kids-cartoon" hidden>
+                <div class="cartoon-stage" aria-hidden="true">
+                  <svg class="cartoon-svg" viewBox="0 0 220 150" role="img" aria-label="Friendly shield character holding a Do Not Enter sign and pointing to contact a guardian">
+                    <rect x="6" y="10" width="96" height="128" rx="18" fill="#fef3f2" stroke="#fecdca" stroke-width="3"/>
+                    <polygon points="54,22 76,31 76,55 54,64 32,55 32,31" fill="#dc2626" stroke="#991b1b" stroke-width="2.5"/>
+                    <text x="54" y="47" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="900">STOP</text>
+                    <circle cx="54" cy="92" r="22" fill="#0d6b53"/>
+                    <circle cx="47" cy="88" r="3" fill="#ffffff"/>
+                    <circle cx="61" cy="88" r="3" fill="#ffffff"/>
+                    <circle cx="47" cy="88" r="1.4" fill="#0f241f"/>
+                    <circle cx="61" cy="88" r="1.4" fill="#0f241f"/>
+                    <path d="M46 99 Q54 94 62 99" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+                    <text x="54" y="128" text-anchor="middle" fill="#991b1b" font-size="9.5" font-weight="800">DO NOT ENTER</text>
+
+                    <g class="cartoon-pointing-hand">
+                      <path d="M114 75 L154 75 C160 75 164 79 164 84 C164 89 160 93 154 93 L142 93 L142 106 C142 111 138 115 133 115 L120 115 C113 115 108 109 108 102 L108 82 C108 78 111 75 114 75 Z" fill="#fde68a" stroke="#b45309" stroke-width="3"/>
+                      <path d="M154 78 L194 78 C200 78 204 82 204 87 C204 92 200 96 194 96 L154 96" fill="#fde68a" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+                      <path d="M126 93 L142 93 M126 101 L141 101 M126 109 L139 109" stroke="#b45309" stroke-width="2.2" stroke-linecap="round"/>
+                      <path d="M188 58 L208 58 L200 50 M208 58 L200 66" fill="none" stroke="#0d6b53" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </g>
+                  </svg>
+                </div>
+                <div class="kids-guardian-callout">
+                  <span class="kids-finger-badge" aria-hidden="true">👉</span>
+                  <div>
+                    <h3 id="kids-guardian-title">Ask your guardian!</h3>
+                    <p id="kids-guardian-copy">Go tell your parent or guardian right away before clicking anything.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div id="stop-elder-cross" class="stop-elder-cross" hidden>
+                <div class="elder-cross-badge" aria-hidden="true">✕</div>
+                <div class="elder-cross-text">
+                  <h3>Do Not Enter This Website</h3>
+                  <p>This website shows strong signs of a scam. Do not enter your card number, bank details, or password.</p>
+                </div>
+              </div>
+
+              <div id="stop-telemetry-strip" class="telemetry-row" hidden></div>
+
+              <div id="stop-reasons-box" class="stop-reasons-box">
+                <h3>Warning signs detected (Simulated)</h3>
+                <ul id="stop-reasons-list"></ul>
+              </div>
+
+              <div id="stop-why-details" class="stop-why-details" hidden>
+                <h4>Detailed breakdown</h4>
+                <ul id="stop-why-details-list"></ul>
+              </div>
+
+              <div id="stop-guardian-status" class="stop-guardian-banner" hidden>
+                <span aria-hidden="true">🔔</span>
+                <span id="stop-guardian-status-text"></span>
+              </div>
+
+              <div class="stop-actions">
+                <button id="stop-return-safety" class="stop-primary-btn" type="button">Return to safety</button>
+                <button id="stop-contact-guardian" class="stop-secondary-btn" type="button" hidden>Contact Guardian (View Alert)</button>
+                <button id="stop-toggle-why" class="stop-secondary-btn" type="button">Why is this website suspicious?</button>
+                <button id="stop-proceed-demo" class="stop-ghost-btn" type="button" hidden>Inspect page anyway (Demo)</button>
+              </div>
+              <p class="stop-disclaimer">Simulated browser protection demo. Indicators shown are part of this interactive scenario.</p>
+            </div>
+          </div>
+
+          <div id="browser-safe-landing" class="browser-safe-landing" hidden>
+            <div class="safe-landing-card">
+              <div class="safe-check-icon" aria-hidden="true">✓</div>
+              <h2>You returned to safety</h2>
+              <p id="safe-landing-copy">ONESTOP closed the simulated risky shopping page before any payment or personal details were entered.</p>
+              <div class="safe-landing-actions">
+                <button id="safe-back-dashboard" type="button">Return to Dashboard</button>
+                <button id="safe-try-another" class="secondary-button" type="button">Try LOW-risk store scenario</button>
+                <button id="safe-open-guardian" class="secondary-button" type="button" hidden>View Guardian Alert</button>
+              </div>
+            </div>
+          </div>
+
+          <article id="shop-page" class="shop-page"></article>
+        </div>
+      </section>
+    </main>
+
+    <div id="user-profile-modal" class="profile-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="profile-modal-heading" hidden>
+      <div class="profile-modal-card">
+        <div class="card-top-row">
+          <div>
+            <p class="eyebrow">User Profile</p>
+            <h2 id="profile-modal-heading">View &amp; Edit Your Details</h2>
+          </div>
+          <button id="close-profile-modal" class="secondary-button compact-btn" type="button">Close</button>
+        </div>
+        <p id="profile-modal-note" class="onboarding-copy">Update your profile details for this ONESTOP session.</p>
+        <form id="edit-profile-form">
+          <label for="edit-profile-name">Display name</label>
+          <input id="edit-profile-name" type="text" maxlength="80" required>
+
+          <label for="edit-profile-age">Age group</label>
+          <select id="edit-profile-age" class="select-input">
+            <option value="child">Child (Under 13)</option>
+            <option value="teen">Teen (13–17)</option>
+            <option value="18-39">18–39</option>
+            <option value="40-59">40–59</option>
+            <option value="60+">60+ (Elders)</option>
+          </select>
+
+          <label for="edit-profile-mode">Protection experience</label>
+          <select id="edit-profile-mode" class="select-input">
+            <option value="simple">Simple Protection</option>
+            <option value="advanced">Advanced Protection</option>
+          </select>
+
+          <label for="edit-profile-contact">Trusted contact or personal note (optional)</label>
+          <input id="edit-profile-contact" type="text" maxlength="120" placeholder="e.g. Emergency contact or family note">
+
+          <div id="edit-profile-guardian-group" class="guardian-optin-box">
+            <label class="checkbox-row compact">
+              <input id="edit-profile-guardian-linked" type="checkbox">
+              <span><strong>Link family guardian</strong></span>
+            </label>
+            <label for="edit-profile-guardian-name">Guardian name</label>
+            <input id="edit-profile-guardian-name" type="text" maxlength="80" placeholder="Jordan (Guardian)">
+            <label class="checkbox-row compact">
+              <input id="edit-profile-alerts" type="checkbox">
+              <span><strong>Enable HIGH-risk guardian alerts</strong></span>
+            </label>
+          </div>
+
+          <div class="profile-modal-actions">
+            <button id="save-profile-modal" type="submit">Save details</button>
+            <button id="modal-sign-out" class="sign-out" type="button">Sign out</button>
+          </div>
+          <p id="edit-profile-status" class="form-status" role="status" aria-live="polite" hidden></p>
+        </form>
+      </div>
+    </div>
+
+    <footer id="app-footer" hidden>
+      <p>ONESTOP · Digital safety companion · Simulated browser protection demo</p>
+    </footer>
+    <noscript><p class="noscript-note">Please enable JavaScript to sign in to ONESTOP.</p></noscript>
+  </body>
+</html>
